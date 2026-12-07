@@ -1,0 +1,78 @@
+/* 1. Custom background color, default font family, and font color */
+body {
+  background-color: #eef2f5;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #1f2933;
+  margin: 0;
+  padding: 0;
+}
+
+/* 2. Header div positioning and styling */
+.header-box {
+  background-color: #102a43;
+  color: #ffffff;
+  text-align: center;
+  padding: 35px 20px;
+  position: relative;
+}
+
+.subtitle {
+  color: #bcccdc;
+  font-family: Georgia, serif;
+  font-size: 1.1rem;
+}
+
+/* 3. Navigation links styling */
+.nav-links {
+  margin-top: 18px;
+}
+
+.nav-links a {
+  color: #ffffff;
+  text-decoration: none;
+  background-color: #243b53;
+  padding: 8px 14px;
+  margin: 0 6px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.nav-links a:hover {
+  background-color: #486581;
+}
+
+/* 4. Main content div positioning (centered block with margins) */
+.main-content {
+  width: 80%;
+  max-width: 850px;
+  margin: 30px auto;
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* 5. Media div positioning */
+.media-box {
+  width: 80%;
+  max-width: 850px;
+  margin: 0 auto 40px auto;
+  background-color: #ffffff;
+  padding: 30px;
+  border-left: 6px solid #102a43;
+  border-radius: 8px;
+}
+
+/* 6. Image styling */
+.feature-img {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  margin: 20px auto;
+  border-radius: 6px;
+}
+
+.back-link {
+  color: #102a43;
+  font-weight: bold;
+}

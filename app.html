@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BYU 2-Minute Drill | Play-Caller</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #001f3f;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 24px 16px;
+    }
+    .top-nav {
+      width: 100%;
+      max-width: 760px;
+      margin-bottom: 16px;
+    }
+    .top-nav a {
+      color: #a8d0ff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    .top-nav a:hover {
+      color: #ffffff;
+    }
+    .game-container {
+      width: 100%;
+      max-width: 760px;
+      background-color: #002e5d;
+      border: 2px solid #0062b8;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+    h1 {
+      text-align: center;
+      font-size: 1.85rem;
+      margin-bottom: 6px;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+    }
+    .tagline {
+      text-align: center;
+      color: #cce4ff;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+    /* Scoreboard */
+    .scoreboard {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      background-color: #001a35;
+      border: 1px solid #0062b8;
+      padding: 14px;
+      border-radius: 8px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: #7eb6ff;
+      letter-spacing: 0.5px;
+    }
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: bold;
+      margin-top: 4px;
+      color: #ffffff;
+    }
+    /* Football Field with BYU Endzones */
+    .field {
+      position: relative;
+      height: 90px;
+      background: repeating-linear-gradient(
+        90deg,
+        #2b7a3d,
+        #2b7a3d 7.5%,
+        #358f49 7.5%,
+        #358f49 8%
+      );
+      border: 3px solid #ffffff;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .endzone {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 10%;
+      background-color: #0062b8;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.85rem;
+      writing-mode: vertical-rl;
+      letter-spacing: 2px;
+      z-index: 1;
+    }
+    .endzone-left {
+      left: 0;
+      border-right: 3px solid #ffffff;
+      transform: rotate(180deg);
+    }
+    .endzone-right {
+      right: 0;
+      border-left: 3px solid #ffffff;
+    }
+    .first-down-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background-color: #f7c948;
+      transition: left 0.4s ease;
+    }
+    .ball-marker {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 1.5rem;
+      transition: left 0.4s ease;
+      z-index: 2;
+    }
+    /* Playbook Buttons */
+    .playbook {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    button.play-btn {
+      background-color: #004785;
+      color: #ffffff;
+      border: 2px solid #0062b8;
+      border-radius: 8px;
+      padding: 14px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.1s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+    button.play-btn:hover:not(:disabled) {
+      background-color: #0062b8;
+      border-color: #ffffff;
+      transform: translateY(-2px);
+    }
+    button.play-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .play-title {
+      font-weight: bold;
+      font-size: 1rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .play-desc {
+      font-size: 0.8rem;
+      color: #d6e8ff;
+    }
+    /* Play-by-Play Log */
+    .log-box {
+      background-color: #001a35;
+      border-radius: 8px;
+      padding: 14px;
+      min-height: 85px;
+      margin-bottom: 16px;
+      border-left: 4px solid #ffffff;
+    }
+    .log-box p {
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+    .reset-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      background-color: #ffffff;
+      color: #002e5d;
+      font-weight: bold;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .reset-btn:hover {
+      background-color: #e2eeff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-nav">
+    <a href="scratch.html">← Back to College Football Hub</a>
+  </div>
+
+  <div class="game-container">
+    <h1>🏈 BYU 2-Minute Drill</h1>
+    <p class="tagline">Down 24–20 at LaVell Edwards Stadium. Drive 75 yards for the Cougar touchdown!</p>
+
+    <!-- Scoreboard -->
+    <div class="scoreboard">
+      <div>
+        <div class="stat-label">Down &amp; Dist</div>
+        <div class="stat-value" id="down-display">1st &amp; 10</div>
+      </div>
+      <div>
+        <div class="stat-label">Ball On</div>
+        <div class="stat-value" id="yard-display">OWN 25</div>
+      </div>
+      <div>
+        <div class="stat-label">Clock</div>
+        <div class="stat-value" id="clock-display">2:00</div>
+      </div>
+      <div>
+        <div class="stat-label">Plays Run</div>
+        <div class="stat-value" id="plays-display">0</div>
+      </div>
+    </div>
+
+    <!-- Visual Field with Left & Right BYU Endzones -->
+    <div class="field">
+      <div class="endzone endzone-left">BYU</div>
+      <div class="endzone endzone-right">COUGARS</div>
+      <div class="first-down-line" id="first-down-line"></div>
+      <div class="ball-marker" id="ball-marker">🏈</div>
+    </div>
+
+    <!-- Play-Calling Buttons -->
+    <div class="playbook">
+      <button class="play-btn" onclick="runPlay('run')">
+        <span class="play-title">🏃 Inside Run</span>
+        <span class="play-desc">Safe 2–7 yds • Burns 22s • Very low turnover risk</span>
+      </button>
+      <button class="play-btn" onclick="runPlay('short')">
+        <span class="play-title">🎯 Quick Slant</span>
+        <span class="play-desc">4–12 yds • Burns 14s • Moderate risk</span>
+      </button>
+      <button class="play-btn" onclick="runPlay('deep')">
+        <span class="play-title">🚀 Deep Post</span>
+        <span class="play-desc">15–35 yds • Burns 12s • High incomplete/INT risk</span>
+      </button>
+      <button class="play-btn" onclick="runPlay('trick')">
+        <span class="play-title">⚡ Flea Flicker</span>
+        <span class="play-desc">Boom or bust (-5 to 45 yds) • Burns 15s</span>
+      </button>
+    </div>
+
+    <!-- Play-by-Play Result -->
+    <div class="log-box">
+      <p id="play-log">Huddle broken! Call your first play to start the game-winning Cougar drive.</p>
+    </div>
+
+    <button class="reset-btn" onclick="resetGame()">Restart Drive</button>
+  </div>
+
+  <script>
+    let yardLine = 25;       // 0 to 100 (100 = Touchdown)
+    let down = 1;
+    let yardsToGo = 10;
+    let timeLeft = 120;      // seconds
+    let playsRun = 0;
+    let gameOver = false;
+
+    function formatClock(seconds) {
+      const mins = Math.floor(seconds / 60);
+      const secs = seconds % 60;
+      return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    function formatYardLine(yl) {
+      if (yl === 50) return "50";
+      if (yl < 50) return `OWN ${yl}`;
+      return `OPP ${100 - yl}`;
+    }
+
+    function updateUI(message) {
+      const ordinal = ["1st", "2nd", "3rd", "4th"][down - 1] || "4th";
+      const distText = (yardLine + yardsToGo >= 100) ? "Goal" : yardsToGo;
+
+      document.getElementById("down-display").textContent = gameOver ? "FINAL" : `${ordinal} & ${distText}`;
+      document.getElementById("yard-display").textContent = formatYardLine(yardLine);
+      document.getElementById("clock-display").textContent = formatClock(Math.max(0, timeLeft));
+      document.getElementById("plays-display").textContent = playsRun;
+      document.getElementById("play-log").textContent = message;
+
+      // Map 0-100 yards between the two 10% endzones (10% to 90% of field width)
+      const ballPercent = yardLine >= 100 ? 95 : 10 + (yardLine / 100) * 80;
+      const firstDownPercent = Math.min(90, 10 + ((yardLine + yardsToGo) / 100) * 80);
+      document.getElementById("ball-marker").style.left = `${ballPercent}%`;
+      document.getElementById("first-down-line").style.left = `${firstDownPercent}%`;
+
+      document.querySelectorAll(".play-btn").forEach(btn => btn.disabled = gameOver);
+    }
+
+    function runPlay(type) {
+      if (gameOver) return;
+      playsRun++;
+      const roll = Math.random();
+      let gained = 0;
+      let timeUsed = 0;
+      let msg = "";
+
+      if (type === "run") {
+        timeUsed = 22;
+        if (roll < 0.04) {
+          gameOver = true;
+          timeLeft -= timeUsed;
+          return updateUI("💥 FUMBLE! The defense jumps on it. Ballgame over!");
+        }
+        gained = Math.floor(Math.random() * 6) + 2;
+        msg = `Inside handoff up the middle for ${gained} yards.`;
+      } else if (type === "short") {
+        timeUsed = 14;
+        if (roll < 0.06) {
+          gameOver = true;
+          timeLeft -= timeUsed;
+          return updateUI("🚫 INTERCEPTED! Linebacker jumped the slant route. Game over!");
+        } else if (roll < 0.25) {
+          gained = 0;
+          timeUsed = 7;
+          msg = "Incomplete pass—deflected at the line. Clock stops.";
+        } else {
+          gained = Math.floor(Math.random() * 9) + 4;
+          msg = `Crisp quick slant completed for ${gained} yards!`;
+        }
+      } else if (type === "deep") {
+        timeUsed = 12;
+        if (roll < 0.14) {
+          gameOver = true;
+          timeLeft -= timeUsed;
+          return updateUI("🚫 INTERCEPTED! Safety undercuts the deep ball. Heartbreaker!");
+        } else if (roll < 0.50) {
+          gained = 0;
+          timeUsed = 8;
+          msg = "Deep shot falls incomplete out of bounds. Clock stops.";
+        } else {
+          gained = Math.floor(Math.random() * 21) + 15;
+          msg = `🔥 HUGE PLAY! Deep post hauled in for ${gained} yards!`;
+        }
+      } else if (type === "trick") {
+        timeUsed = 15;
+        if (roll < 0.18) {
+          gameOver = true;
+          timeLeft -= timeUsed;
+          return updateUI("💥 DISASTER! Busted trick play—intercepted! Game over.");
+        } else if (roll < 0.45) {
+          gained = -5;
+          msg = "Defense smelled it out! Sacked for a 5-yard loss.";
+        } else {
+          gained = Math.floor(Math.random() * 26) + 20;
+          msg = `⚡ FLEA FLICKER MAGIC! Wide open down the sideline for ${gained} yards!`;
+        }
+      }
+
+      yardLine = Math.max(1, yardLine + gained);
+      timeLeft -= timeUsed;
+
+      if (yardLine >= 100) {
+        yardLine = 100;
+        gameOver = true;
+        return updateUI(`🏆 TOUCHDOWN COUGARS! ${msg} BYU wins 27–24 in ${playsRun} plays!`);
+      }
+
+      if (timeLeft <= 0) {
+        timeLeft = 0;
+        gameOver = true;
+        return updateUI(`⏱️ TIME EXPIRED! ${msg} You came up ${100 - yardLine} yards short.`);
+      }
+
+      if (gained >= yardsToGo) {
+        down = 1;
+        yardsToGo = 10;
+        msg += " FIRST DOWN BYU!";
+      } else {
+        down++;
+        yardsToGo -= gained;
+        if (down > 4) {
+          gameOver = true;
+          return updateUI(`❌ TURNOVER ON DOWNS! ${msg} Defense holds on 4th down.`);
+        }
+      }
+
+      updateUI(msg);
+    }
+
+    function resetGame() {
+      yardLine = 25;
+      down = 1;
+      yardsToGo = 10;
+      timeLeft = 120;
+      playsRun = 0;
+      gameOver = false;
+      updateUI("Huddle broken! Call your first play to start the game-winning Cougar drive.");
+    }
+
+    updateUI("Huddle broken! Call your first play to start the game-winning Cougar drive.");
+  </script>
+</body>
+</html>
